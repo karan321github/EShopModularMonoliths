@@ -1,7 +1,7 @@
 ﻿
 namespace Catalog.Products.Models
 {
-    public class Product : Entity<Guid>
+    public class Product : Aggregate<Guid>
     {
         public string Name { get; private set; } = default;
         public List<string> Category { get; private set; } = new();
@@ -27,6 +27,7 @@ namespace Catalog.Products.Models
                 ImageFileName = imageFileName,
                 Price = price
             };
+            product.AddDomainEvent(new Events.ProductCreatedEvent(product));
             return product;
         }
 
@@ -43,6 +44,12 @@ namespace Catalog.Products.Models
             Description = description;
             ImageFileName = imageFileName;
             Price = price;
+
+            if(Price != price)
+            {
+                price = Price;
+                AddDomainEvent(new Events.ProductPriceChangeEvent(this));
+            }
         }
 
     }
