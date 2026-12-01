@@ -1,0 +1,15 @@
+services:
+  eshopdb:
+    container_name: eshopdb
+    environment:
+      - POSTGRES_DB=EShopDb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgress
+    restart: always
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_eshopdb:/var/lib/postgresql
+
+volumes:
+  postgres_eshopdb:

@@ -1,0 +1,8 @@
+services:
+  eshopdb:
+    image: postgres:latest
+    volumes:
+      - postgres_eshopdb:/var/lib/postgresql
+
+volumes:
+  postgres_eshopdb:
