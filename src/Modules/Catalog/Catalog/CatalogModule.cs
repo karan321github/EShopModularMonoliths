@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Builder;
+using Catalog.Data;
 
 namespace Catalog
 {
@@ -11,6 +12,11 @@ namespace Catalog
             // Register services related to the Catalog module here
             // For example:
             // services.AddScoped<ICatalogService, CatalogService>();
+
+            var connectionString = configuration.GetConnectionString("Database");
+            services.AddDbContext<CatalogDbContext>(options =>
+                options.UseNpgsql(connectionString));
+
             return services;
 
         }
