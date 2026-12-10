@@ -7,7 +7,7 @@ services:
       - POSTGRES_PASSWORD=postgress
     restart: always
     ports:
-      - "5433:5432"
+      - "5432:5432"
     volumes:
       - postgres_eshopdb:/var/lib/postgresql
 
