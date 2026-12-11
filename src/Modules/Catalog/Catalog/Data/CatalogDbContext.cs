@@ -1,6 +1,6 @@
 ﻿namespace Catalog.Data
 {
-    internal class CatalogDbContext: DbContext
+    public class CatalogDbContext: DbContext
     {
         public CatalogDbContext(DbContextOptions<CatalogDbContext> options) : base(options)
         {
