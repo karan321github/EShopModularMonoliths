@@ -1,8 +1,7 @@
-﻿using Catalog.Data;
-using Microsoft.AspNetCore.Builder;
+﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Shared.Data;
+using Shared.Data.Interceptors;
 
 namespace Catalog
 {
@@ -18,7 +17,12 @@ namespace Catalog
 
             var connectionString = configuration.GetConnectionString("Database");
             services.AddDbContext<CatalogDbContext>(options =>
-                options.UseNpgsql(connectionString));
+            {
+                options.UseNpgsql(connectionString);
+                options.AddInterceptors(new AuditableEntityInterceptor());
+
+            });
+            services.AddScoped<IDataSeeder, CatalogDataSeeder>();
 
             return services;
 
